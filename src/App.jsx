@@ -443,6 +443,7 @@ function UniverseCanvas({ mode = 'galaxy', burstTrigger = 0, wishTrigger = 0 }) 
     />
   );
 }
+
 // --- Wish Glass Card ---
 function WishCard({ index, message, isRevealed, onToggle }) {
   return (
@@ -955,4 +956,334 @@ export default function App() {
                 Every new year brings a thousand possibilities...
               </p>
               {orbStep >= 1 && (
-                <p className="text-lg
+                <p className="text-lg sm:text-2xl italic text-pink-200/95 animate-fade-up">
+                  And perhaps, a thousand beautiful little surprises.
+                </p>
+              )}
+            </div>
+
+            <GoldenOrb isOpen={orbStep >= 2} onBurst={handleOrbWish} />
+
+            {orbStep >= 2 ? (
+              <div className="space-y-6 animate-fade-up">
+                <h2 className="text-3xl sm:text-5xl font-normal bg-gradient-to-r from-amber-100 via-amber-300 to-pink-200 bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(245,208,138,0.4)]">
+                  Welcome to 2027, Khuma.
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => goToScene(2)}
+                  className="font-sans-ui inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm tracking-wider uppercase border border-amber-200/40 bg-white/[0.07] hover:bg-white/[0.14] text-amber-100 backdrop-blur-md transition-all"
+                >
+                  <span>Celebrate 2027</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={handleOrbWish}
+                  className="font-sans-ui inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm sm:text-base font-medium tracking-wider text-[#160726] bg-gradient-to-r from-amber-200 via-amber-300 to-pink-200 shadow-[0_0_35px_rgba(245,208,138,0.4)] hover:scale-[1.03] active:scale-[0.98] transition-all"
+                >
+                  <span>Make a wish ✨</span>
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* SCENE 2: NEW YEAR CELEBRATION */}
+        {scene === 2 && (
+          <section className="max-w-2xl w-full text-center space-y-6 animate-fade-up">
+            <p className="text-xs sm:text-sm font-sans-ui tracking-[0.42em] uppercase text-amber-200/90">
+              HAPPY NEW YEAR
+            </p>
+
+            {celebReveal >= 1 && (
+              <div className="relative inline-block animate-fade-up">
+                <div className="absolute -inset-6 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" />
+                <h1 className="relative text-7xl sm:text-9xl font-light tracking-[0.14em] bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(245,208,138,0.5)]">
+                  2027
+                </h1>
+              </div>
+            )}
+
+            {celebReveal >= 2 && (
+              <div className="space-y-8 pt-2 animate-fade-up">
+                <p className="text-lg sm:text-2xl italic font-light text-purple-100/95 max-w-lg mx-auto leading-relaxed">
+                  May this year be as beautiful as the moments that make it special.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => goToScene(3)}
+                  className="font-sans-ui inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm tracking-wider uppercase border border-pink-200/35 bg-purple-950/50 hover:bg-purple-900/60 text-pink-100 backdrop-blur-md transition-all"
+                >
+                  <Stars className="w-4 h-4 text-amber-300" />
+                  <span>Open Your Wishes</span>
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* SCENE 3: A UNIVERSE FULL OF WISHES */}
+        {scene === 3 && (
+          <section className="max-w-4xl w-full space-y-8 animate-fade-up">
+            <div className="text-center space-y-2">
+              <p className="text-xs font-sans-ui uppercase tracking-[0.3em] text-pink-200/75">
+                Floating Constellation
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-light bg-gradient-to-r from-amber-100 via-purple-100 to-pink-200 bg-clip-text text-transparent">
+                A few little wishes for you...
+              </h2>
+              <p className="text-sm font-sans-ui text-purple-200/65">
+                Tap each card to uncover what&apos;s inside.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {WISHES.map((msg, idx) => (
+                <WishCard
+                  key={idx}
+                  index={idx}
+                  message={msg}
+                  isRevealed={!!revealedWishes[idx]}
+                  onToggle={() => {
+                    ensureAudioOnInteraction();
+                    setRevealedWishes((prev) => ({ ...prev, [idx]: !prev[idx] }));
+                  }}
+                />
+              ))}
+            </div>
+
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => goToScene(4)}
+                className="font-sans-ui inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm tracking-wider uppercase border border-amber-200/35 bg-white/[0.07] hover:bg-white/[0.14] text-amber-100 backdrop-blur-md transition-all"
+              >
+                <span>Continue</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* SCENE 4: A LITTLE SOMETHING FROM ME */}
+        {scene === 4 && (
+          <section className="max-w-2xl w-full animate-fade-up">
+            <div className="rounded-3xl p-7 sm:p-11 bg-white/[0.045] backdrop-blur-xl border border-purple-200/15 shadow-[0_20px_70px_rgba(0,0,0,0.45)] space-y-6">
+              <h2 className="font-script text-4xl sm:text-6xl text-amber-200 drop-shadow-[0_0_18px_rgba(245,208,138,0.35)]">
+                Something I wanted you to know...
+              </h2>
+
+              <div className="space-y-5 text-lg sm:text-2xl font-light leading-relaxed text-purple-50/95">
+                {LETTER_PARAGRAPHS.slice(0, letterCount).map((para, i) => (
+                  <p key={i} className="animate-fade-up">
+                    {para}
+                  </p>
+                ))}
+              </div>
+
+              <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
+                {letterCount < LETTER_PARAGRAPHS.length ? (
+                  <button
+                    type="button"
+                    onClick={() => setLetterCount(LETTER_PARAGRAPHS.length)}
+                    className="text-xs font-sans-ui uppercase tracking-widest text-purple-200/60 hover:text-amber-200 transition-colors"
+                  >
+                    Reveal all lines
+                  </button>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-sans-ui uppercase tracking-widest text-pink-200/75">
+                    <Heart className="w-3.5 h-3.5 fill-pink-300/70 text-pink-300" />
+                    2027
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => goToScene(5)}
+                  className="font-sans-ui inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm tracking-wider uppercase bg-gradient-to-r from-amber-200/90 to-pink-200/90 text-[#160726] font-medium hover:scale-[1.02] transition-all"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* SCENE 5: A LITTLE INTERACTIVE MAGIC */}
+        {scene === 5 && (
+          <section className="max-w-xl w-full text-center space-y-6 animate-fade-up">
+            <div className="space-y-2">
+              <p className="text-xs font-sans-ui uppercase tracking-[0.3em] text-amber-200/75">
+                One little question...
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-light text-purple-50 leading-snug">
+                If 2027 could grant you one wish right now, what would it be?
+              </h2>
+            </div>
+
+            <form
+              onSubmit={handleWishSubmit}
+              className="rounded-3xl p-6 sm:p-8 bg-white/[0.05] backdrop-blur-xl border border-purple-200/20 shadow-[0_16px_50px_rgba(0,0,0,0.4)] space-y-5"
+            >
+              <textarea
+                rows={4}
+                value={wishInput}
+                onChange={(e) => setWishInput(e.target.value)}
+                placeholder="Write your wish for 2027..."
+                className="w-full resize-none rounded-2xl bg-[#0d051c]/75 border border-purple-200/20 focus:border-amber-300/60 focus:outline-none px-4 py-3.5 text-base sm:text-lg text-purple-50 placeholder:text-purple-300/40 font-sans-ui"
+              />
+
+              <button
+                type="submit"
+                className="font-sans-ui w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium tracking-wider text-[#160726] bg-gradient-to-r from-amber-200 via-amber-300 to-pink-200 shadow-[0_0_30px_rgba(245,208,138,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+              >
+                <Send className="w-4 h-4" />
+                <span>Send my wish ✨</span>
+              </button>
+            </form>
+
+            {savedWish && (
+              <div className="rounded-2xl p-6 bg-gradient-to-br from-purple-900/50 to-pink-950/40 border border-amber-200/35 backdrop-blur-xl space-y-2 animate-fade-up">
+                <p className="text-xs font-sans-ui uppercase tracking-[0.24em] text-amber-200/85">
+                  Your 2027 Wish
+                </p>
+                <p className="text-xl sm:text-2xl italic text-purple-50">
+                  &ldquo;{savedWish}&rdquo;
+                </p>
+                <p className="text-[11px] font-sans-ui text-purple-200/55 pt-1">
+                  Kept privately in this browser session.
+                </p>
+              </div>
+            )}
+
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => goToScene(6)}
+                className="font-sans-ui inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm tracking-wider uppercase border border-purple-200/25 bg-white/[0.05] hover:bg-white/[0.12] text-purple-100 transition-all"
+              >
+                <span>A Little Promise</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* SCENE 6: A LITTLE PROMISE FOR THE NEW YEAR */}
+        {scene === 6 && (
+          <section className="max-w-2xl w-full text-center space-y-7 animate-fade-up">
+            <h2 className="text-4xl sm:text-6xl font-light bg-gradient-to-r from-amber-100 via-amber-300 to-amber-100 bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(245,208,138,0.45)]">
+              One little promise...
+            </h2>
+
+            <div className="rounded-3xl p-7 sm:p-10 bg-white/[0.04] backdrop-blur-lg border border-amber-200/20 space-y-5">
+              <p className="text-xl sm:text-3xl font-light leading-relaxed text-purple-50">
+                No matter how busy life gets, I hope we never run out of things to talk about, reasons to laugh or little moments to remember.
+              </p>
+              <p className="text-lg sm:text-2xl italic text-amber-200/95">
+                Here&apos;s to making 2027 a year worth remembering.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => goToScene(7)}
+              className="font-sans-ui inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-medium tracking-wider text-[#160726] bg-gradient-to-r from-amber-200 via-pink-200 to-amber-200 shadow-[0_0_36px_rgba(249,168,212,0.4)] hover:scale-[1.03] transition-all"
+            >
+              <span>Final Reveal ✨</span>
+            </button>
+          </section>
+        )}
+
+        {/* SCENE 7: THE FINAL REVEAL */}
+        {scene === 7 && (
+          <section className="max-w-2xl w-full text-center space-y-7">
+            <div className="space-y-4 min-h-[150px] flex flex-col justify-center">
+              {finalStep >= 0 && (
+                <p className="text-xl sm:text-3xl font-light text-purple-100 animate-fade-up">
+                  {FINAL_LINES[0]}
+                </p>
+              )}
+              {finalStep >= 1 && (
+                <p className="text-xl sm:text-3xl font-light text-pink-100 animate-fade-up">
+                  {FINAL_LINES[1]}
+                </p>
+              )}
+              {finalStep >= 2 && (
+                <p className="text-xl sm:text-3xl italic text-amber-100/95 animate-fade-up">
+                  {FINAL_LINES[2]}
+                </p>
+              )}
+            </div>
+
+            {finalStep >= 4 && (
+              <div className="space-y-5 pt-2 animate-fade-up">
+                <h1 className="text-3xl sm:text-6xl font-normal leading-tight bg-gradient-to-r from-amber-100 via-amber-300 to-pink-200 bg-clip-text text-transparent drop-shadow-[0_0_32px_rgba(245,208,138,0.5)]">
+                  I&apos;m genuinely glad to have you in my little universe.
+                </h1>
+
+                <p className="text-2xl sm:text-4xl font-light text-pink-100 tracking-wide">
+                  Happy New Year, Khuma. ❤️
+                </p>
+              </div>
+            )}
+
+            {finalStep >= 5 && (
+              <div className="space-y-8 pt-2 animate-fade-up">
+                <p className="text-base sm:text-xl font-light text-purple-100/90 max-w-lg mx-auto">
+                  Here&apos;s to more conversations, more laughter and beautiful memories in 2027.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={handleReplay}
+                  className="font-sans-ui inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-medium tracking-wider text-[#160726] bg-gradient-to-r from-amber-200 via-amber-300 to-pink-200 shadow-[0_0_40px_rgba(245,208,138,0.5)] hover:scale-[1.04] active:scale-[0.98] transition-all"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Replay our little universe ✨</span>
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+      </main>
+
+      {/* Bottom subtle scene navigation */}
+      {scene > 0 && (
+        <footer className="fixed bottom-4 inset-x-0 z-30 flex justify-center pointer-events-none">
+          <div className="pointer-events-auto inline-flex items-center gap-4 px-4 py-1.5 rounded-full bg-[#090314]/65 backdrop-blur-md border border-purple-200/15 text-xs font-sans-ui text-purple-200/70">
+            <button
+              type="button"
+              onClick={() => goToScene(scene - 1)}
+              className="hover:text-amber-200 transition-colors"
+            >
+              Prev
+            </button>
+            <span className="text-purple-200/30">•</span>
+            <span>
+              {scene + 1} / {TOTAL_SCENES}
+            </span>
+            {scene < TOTAL_SCENES - 1 && (
+              <>
+                <span className="text-purple-200/30">•</span>
+                <button
+                  type="button"
+                  onClick={() => goToScene(scene + 1)}
+                  className="hover:text-amber-200 transition-colors"
+                >
+                  Next
+                </button>
+              </>
+            )}
+          </div>
+        </footer>
+      )}
+    </div>
+  );
+}
